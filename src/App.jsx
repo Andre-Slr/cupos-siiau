@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import axios from 'axios'
+import { consultarCupos } from './api/siiau'
 import './App.css'
 
 function App() {
@@ -99,10 +99,10 @@ function App() {
     setError('');
     
     try {
-      const response = await axios.post('http://localhost:3001/api/consultar-cupos', formData);
-      if (response.data.success) {
-        const newClases = response.data.data;
-        
+      const response = await consultarCupos(formData);
+      if (response.success) {
+        const newClases = response.data;
+
         // Verificar si hay nuevos cupos disponibles
         if (autoUpdate && checkForNewCupos(newClases, previousResults)) {
           playAlert();
@@ -114,16 +114,16 @@ function App() {
             });
           }
         }
-        
+
         setClases(newClases);
         setPreviousResults(newClases);
         setShowResults(true);
         setLastUpdateTime(new Date()); // Actualizar tiempo de última consulta
       } else {
-        setError('Error al obtener los datos');
+        setError(response.error || 'Error al obtener los datos');
       }
     } catch (err) {
-      setError('Error de conexión. Asegúrate de que el servidor esté ejecutándose.');
+      setError('Error inesperado al consultar SIIAU.');
       console.error(err);
     } finally {
       setLoading(false);
