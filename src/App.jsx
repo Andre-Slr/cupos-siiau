@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
 import { consultarCupos } from './api/siiau'
+import calendarioImg from './assets/calendario.png'
 import './App.css'
+
+const DEFAULT_TITLE = 'Consulta Cupos SIIAU'
 
 function App() {
   const [formData, setFormData] = useState({
@@ -232,6 +235,38 @@ function App() {
       }
     };
   }, [updateInterval]);
+
+  // Establecer el favicon dinámicamente
+  useEffect(() => {
+    const link = document.querySelector("link[rel='icon']") || document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/png';
+    link.href = calendarioImg;
+    if (!link.parentNode) {
+      document.head.appendChild(link);
+    }
+  }, []);
+
+  // Actualizar el título de la página según la consulta
+  useEffect(() => {
+    if (!showResults) {
+      document.title = DEFAULT_TITLE;
+      return;
+    }
+
+    const { clavemateria, clavecarrera, centro } = formData;
+    const firstMateria = clases[0]?.materia;
+
+    if (clavemateria && firstMateria) {
+      document.title = `${firstMateria} (${clavemateria}) - SIIAU`;
+    } else if (clavecarrera) {
+      document.title = `Cupos ${clavecarrera}${centro ? ` - ${centro}` : ''} - SIIAU`;
+    } else if (centro) {
+      document.title = `Cupos ${centro} - SIIAU`;
+    } else {
+      document.title = DEFAULT_TITLE;
+    }
+  }, [showResults, formData, clases]);
 
   // Efecto para actualizar el texto de "última actualización" en tiempo real
   useEffect(() => {
