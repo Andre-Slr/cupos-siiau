@@ -68,6 +68,7 @@ cupos-siiau/
 ## Notas importantes
 
 - La aplicación hace web scraping del sitio oficial del SIIAU
+- La consulta usa [corsproxy.net](https://corsproxy.net/) como proxy público para evitar restricciones CORS; no requiere una clave, pero su disponibilidad y límites dependen de ese servicio externo
 - Los resultados se actualizan en tiempo real desde la fuente oficial
 - Respeta los términos de uso de la Universidad de Guadalajara + Vite
 
