@@ -132,9 +132,11 @@ body {
 
 .form-select {
   cursor: pointer;
+  color-scheme: light;
 }
 
-.form-select option {
+.form-select option,
+.interval-select option {
   color: var(--gray-800);
   background-color: var(--white);
   padding: 0.5rem;
@@ -324,6 +326,7 @@ body {
   background-color: var(--white);
   color: var(--gray-700);
   cursor: pointer;
+  color-scheme: light;
 }
 
 .back-button {

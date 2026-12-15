@@ -4,10 +4,39 @@ import calendarioImg from './assets/calendario.png'
 import './App.css'
 
 const DEFAULT_TITLE = 'Consulta Cupos SIIAU'
+const getDefaultCycle = () => {
+  const now = new Date()
+  const year = now.getFullYear()
+  const nextTerm = now.getMonth() < 7 ? '20' : '10'
+
+  return `${nextTerm === '10' ? year + 1 : year}${nextTerm}`
+}
+
+const DEFAULT_CYCLE = getDefaultCycle()
+const CYCLE_OPTIONS = (() => {
+  let year = Number(DEFAULT_CYCLE.slice(0, 4))
+  let term = Number(DEFAULT_CYCLE.slice(4))
+
+  return Array.from({ length: 5 }, () => {
+    const option = {
+      value: `${year}${term}`,
+      label: `${year} ${term === 10 ? 'A' : 'B'}`
+    }
+
+    if (term === 10) {
+      year -= 1
+      term = 20
+    } else {
+      term = 10
+    }
+
+    return option
+  })
+})()
 
 function App() {
   const [formData, setFormData] = useState({
-    ciclo: '202620', // Ciclo actual inferido
+    ciclo: DEFAULT_CYCLE,
     centro: '',
     clavecarrera: '',
     clavemateria: ''
@@ -157,7 +186,7 @@ function App() {
       setFormData(savedFormData);
     } else {
       setFormData({
-        ciclo: '202520',
+        ciclo: DEFAULT_CYCLE,
         centro: '',
         clavecarrera: '',
         clavemateria: ''
@@ -486,16 +515,20 @@ function App() {
           <div className="form-row">
             <div className="form-group">
               <label htmlFor="ciclo">📅 Ciclo Escolar:</label>
-              <input
-                type="text"
+              <select
                 id="ciclo"
                 name="ciclo"
                 value={formData.ciclo}
                 onChange={handleInputChange}
-                placeholder="Ej: 202520"
                 required
-                className="form-input"
-              />
+                className="form-select"
+              >
+                {CYCLE_OPTIONS.map(cycle => (
+                  <option key={cycle.value} value={cycle.value}>
+                    {cycle.label}
+                  </option>
+                ))}
+              </select>
             </div>
             
             <div className="form-group">

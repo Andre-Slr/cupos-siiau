@@ -3,8 +3,7 @@ import * as cheerio from "cheerio";
 
 const SIIAU_URL =
   "http://consulta.siiau.udg.mx/wco/sspseca.consulta_oferta";
-const CORS_PROXY = "https://cors.sh/";
-const PROXIED_URL = `${CORS_PROXY}${SIIAU_URL}`;
+const PROXIED_URL = `https://corsproxy.net/?u=${encodeURIComponent(SIIAU_URL)}`;
 
 export function parseClases(html) {
   const $ = cheerio.load(html);
@@ -141,8 +140,6 @@ export async function consultarCupos(formData) {
     const response = await axios.post(PROXIED_URL, params, {
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
       },
       transformRequest: [(data) => data.toString()],
     });
